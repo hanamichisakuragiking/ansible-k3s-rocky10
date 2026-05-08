@@ -1,0 +1,26 @@
+k3s_cluster:
+  children:
+    server:
+      hosts:
+        192.168.50.20:
+    agent:
+      hosts:
+        192.168.50.21:
+        192.168.50.22:
+
+  vars:
+    ansible_user: rocky
+    ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+
+    # API endpoint — IP of the server node
+    api_endpoint: "192.168.50.20"
+
+    # k3s version — check https://github.com/k3s-io/k3s/releases for latest
+    k3s_version: v1.32.4+k3s1
+
+    # Kubeconfig will be merged into ~/.kube/config on the control node
+    # cluster_context: k3s-ansible
+
+    # Extra args passed to k3s server
+    # extra_server_args: ""
+    # extra_agent_args: ""
